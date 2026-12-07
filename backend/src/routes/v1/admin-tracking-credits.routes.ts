@@ -6,6 +6,7 @@ import {
   getTrackingWallet,
   getTrackingUsageLogs,
   addTrackingCredits,
+  syncTrackingCredits,
 } from "../../controllers/admin-tracking-credits.controller";
 
 const router = Router();
@@ -16,5 +17,6 @@ router.use(authenticate, requireRole(ROLES.ADMIN, ROLES.SUPER_ADMIN));
 router.get("/wallet", getTrackingWallet);
 router.get("/logs", getTrackingUsageLogs);
 router.post("/recharge", addTrackingCredits);
+router.post("/sync", syncTrackingCredits);
 
 export default router;

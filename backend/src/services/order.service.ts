@@ -16,6 +16,7 @@ import * as orderRepo from "../repositories/order.repository";
 import * as inventoryRepo from "../repositories/inventory.repository";
 import { completeDelivery, VENDOR_DELIVERY_STATES, verifyDeliveryOtp } from "./order-delivery.service";
 import { trackingService } from "../modules/tracking/tracking.service";
+import { trackingCreditService, isNonDeliveryOrder } from "./tracking-credit.service";
 import { ApiError, ForbiddenError, NotFoundError } from "../utils/ApiError";
 import { HttpStatus } from "../utils/httpStatus";
 import { generateInvoiceNumber } from "../utils/order";
@@ -754,6 +755,13 @@ export const orderService = {
       });
     }
 
+    if (
+      (input.status === "OUT_FOR_DELIVERY" || input.status === "DELIVERED") &&
+      !isNonDeliveryOrder([order.delivery_note])
+    ) {
+      trackingCreditService.deductCreditForOrder(order.master_order_id || order.id).catch(() => {});
+    }
+
     // Descriptive notifications for each status transition
     const vendorStatusMessages: Record<string, { title: string; body: string }> = {
       CONFIRMED: {
@@ -1427,7 +1435,8 @@ export const orderService = {
       })
       .catch(() => {});
 
-    // 5. Warm road route
+    // 5. Warm road route & deduct tracking credit (idempotent)
+    trackingCreditService.deductCreditForOrder(order.master_order_id || order.id).catch(() => {});
     try {
       await trackingService.getOrCalculateRoadRoute(
         order.master_order_id || order.id,

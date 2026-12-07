@@ -26,6 +26,7 @@ import { useCart } from "@/context/cart-context";
 import { AddressModal, AddressData } from "@/components/marketplace/address-modal";
 import { PaymentFailureModal } from "@/components/checkout/PaymentFailureModal";
 import { MultiStoreLiveBadge } from "@/components/marketplace/MultiStoreLiveBadge";
+import { formatAmount } from "@/lib/format";
 import { Label } from "@/components/ui/label";
 
 import { toast } from "sonner";
@@ -1714,7 +1715,7 @@ function Checkout() {
               <div className="space-y-2.5 text-xs">
                 <div className="flex justify-between items-center py-0.5">
                   <span className="text-muted-foreground">Item Subtotal</span>
-                  <span className="font-semibold tabular-nums">₹{subtotal.toFixed(2)}</span>
+                  <span className="font-semibold tabular-nums">₹{formatAmount(subtotal, 2)}</span>
                 </div>
 
                 {/* Collapsible Dropdown for Taxes, Delivery & Extra Charges */}
@@ -1734,7 +1735,7 @@ function Checkout() {
                     <div className="flex items-center gap-1.5 font-semibold tabular-nums">
                       {showChargesDropdown ? (
                         <span>
-                          {totalExtraCharges === 0 ? "FREE" : `₹${totalExtraCharges.toFixed(2)}`}
+                          {totalExtraCharges === 0 ? "FREE" : `₹${formatAmount(totalExtraCharges, 2)}`}
                         </span>
                       ) : (
                         <span className="text-[11px] font-normal text-muted-foreground">
@@ -1785,7 +1786,7 @@ function Checkout() {
                       <div className="pt-2 border-t border-border/40 flex justify-between font-semibold text-foreground">
                         <span>Total Taxes &amp; Other Charges</span>
                         <span className="tabular-nums">
-                          {totalExtraCharges === 0 ? "FREE" : `₹${totalExtraCharges.toFixed(2)}`}
+                          {totalExtraCharges === 0 ? "FREE" : `₹${formatAmount(totalExtraCharges, 2)}`}
                         </span>
                       </div>
                     </div>
@@ -1805,7 +1806,7 @@ function Checkout() {
                     <span className="flex items-center gap-1">
                       <Tag className="h-3 w-3" /> Coupon Discount ({appliedCoupon})
                     </span>
-                    <span className="font-bold">-₹{discount.toFixed(2)}</span>
+                    <span className="font-bold">-₹{formatAmount(discount, 2)}</span>
                   </div>
                 )}
               </div>
@@ -1814,7 +1815,7 @@ function Checkout() {
                 <div className="flex items-center justify-between">
                   <span className="font-display text-sm font-bold">Total Order Value</span>
                   <span className="font-display text-sm font-bold tabular-nums">
-                    ₹{finalOrderTotal.toFixed(2)}
+                    ₹{formatAmount(finalOrderTotal, 2)}
                   </span>
                 </div>
 

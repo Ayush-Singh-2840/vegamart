@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/table";
 import { Search, Star, Loader2, Package, Trash2, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
+import { formatAmount } from "@/lib/format";
 import { AdminPaginationBar, type PaginationMeta } from "./AdminPaginationBar";
 import {
   AlertDialog,
@@ -184,10 +185,10 @@ export function AdminProducts() {
                       <TableCell>{product.category?.name ?? "N/A"}</TableCell>
                       <TableCell>
                         <div>
-                          <span className="font-semibold">₹{product.price}</span>
+                          <span className="font-semibold">₹{formatAmount(product.price)}</span>
                           {product.mrp > product.price && (
                             <span className="text-xs text-muted-foreground line-through ml-2">
-                              ₹{product.mrp}
+                              ₹{formatAmount(product.mrp)}
                             </span>
                           )}
                         </div>

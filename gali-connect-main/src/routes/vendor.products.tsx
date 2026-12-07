@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, useRef, useCallback, useEffect, useMemo } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api, formatErrorMessage } from "@/lib/api";
+import { formatAmount } from "@/lib/format";
 import { toast } from "sonner";
 import {
   Plus,
@@ -793,10 +794,10 @@ function VendorProductsPage() {
                     </h4>
 
                     <div className="flex items-center gap-1 mt-0.5">
-                      <span className="font-black text-xs text-foreground">₹{p.price}</span>
+                      <span className="font-black text-xs text-foreground">₹{formatAmount(p.price)}</span>
                       {p.mrp && p.mrp > p.price && (
                         <span className="text-[9px] text-muted-foreground line-through">
-                          ₹{p.mrp}
+                          ₹{formatAmount(p.mrp)}
                         </span>
                       )}
                       <span className="text-[9px] text-muted-foreground">/{p.unit}</span>

@@ -24,6 +24,7 @@ import { useAuth } from "@/context/auth-context";
 import { useWishlist } from "@/context/wishlist-context";
 import { useLocation } from "@/hooks/use-location";
 import { checkProductDeliverability } from "@/lib/deliverability";
+import { formatAmount } from "@/lib/format";
 import { ReviewModal } from "@/components/marketplace/review-modal";
 
 export const Route = createFileRoute("/products/$productId")({
@@ -400,15 +401,15 @@ function ProductDetail() {
 
             {/* Price */}
             <div className="mt-4 flex items-baseline gap-3">
-              <span className={`font-display text-3xl font-bold tabular-nums ${isOutOfStock ? "text-muted-foreground line-through" : "text-foreground"}`}>₹{unitPrice}</span>
+              <span className={`font-display text-3xl font-bold tabular-nums ${isOutOfStock ? "text-muted-foreground line-through" : "text-foreground"}`}>₹{formatAmount(unitPrice)}</span>
               {unitMrp > unitPrice && (
                 <span className="text-sm text-muted-foreground line-through tabular-nums">
-                  ₹{unitMrp}
+                  ₹{formatAmount(unitMrp)}
                 </span>
               )}
               {discount > 0 && !isOutOfStock && (
                 <span className="text-[12px] font-bold text-primary">
-                  You save ₹{unitMrp - unitPrice}
+                  You save ₹{formatAmount(unitMrp - unitPrice)}
                 </span>
               )}
             </div>
@@ -433,7 +434,7 @@ function ProductDetail() {
                         {v.unit}
                       </div>
                       <div className="mt-0.5 text-[11px] text-muted-foreground tabular-nums">
-                        ₹{v.price}
+                        ₹{formatAmount(v.price)}
                       </div>
                     </button>
                   ))}
@@ -619,10 +620,10 @@ function ProductDetail() {
                       <p className="mt-1 text-[11.5px] text-muted-foreground">{p.unit}</p>
                       <div className="mt-3 flex items-center justify-between">
                         <div className="flex flex-col">
-                          <span className={`font-bold text-sm leading-none ${pOutOfStock ? "line-through text-muted-foreground" : ""}`}>₹{p.price}</span>
+                          <span className={`font-bold text-sm leading-none ${pOutOfStock ? "line-through text-muted-foreground" : ""}`}>₹{formatAmount(p.price)}</span>
                           {p.mrp > p.price && (
                             <span className="mt-1 text-[10.5px] text-muted-foreground line-through leading-none">
-                              ₹{p.mrp}
+                              ₹{formatAmount(p.mrp)}
                             </span>
                           )}
                         </div>
@@ -667,7 +668,7 @@ function ProductDetail() {
                 Total
               </div>
               <div className="font-display text-lg font-bold leading-none tabular-nums">
-                ₹{total}
+                ₹{formatAmount(total)}
               </div>
             </div>
             <button

@@ -5,6 +5,7 @@ import { AppHeader } from "@/components/layout/app-header";
 import { useCart } from "@/context/cart-context";
 import { useLocation } from "@/hooks/use-location";
 import { checkProductDeliverability } from "@/lib/deliverability";
+import { formatAmount } from "@/lib/format";
 import { MultiStoreLiveBadge } from "@/components/marketplace/MultiStoreLiveBadge";
 import { toast } from "sonner";
 
@@ -134,11 +135,11 @@ function Cart() {
                       <div className="mt-2 flex items-center justify-between">
                         <div>
                           <span className="font-bold text-[15px]">
-                            ₹{i.product.price * i.quantity}
+                            ₹{formatAmount(i.product.price * i.quantity)}
                           </span>
                           {i.product.mrp > i.product.price && (
                             <span className="ml-1 text-[11px] text-muted-foreground line-through">
-                              ₹{i.product.mrp * i.quantity}
+                              ₹{formatAmount(i.product.mrp * i.quantity)}
                             </span>
                           )}
                         </div>
@@ -182,7 +183,7 @@ function Cart() {
                     <div>
                       <span className="font-black text-xs uppercase tracking-wider">{appliedCoupon}</span>
                       <span className="text-[11px] block text-emerald-700 dark:text-emerald-400 font-semibold">
-                        Discount of ₹{discount} applied!
+                        Discount of ₹{formatAmount(discount)} applied!
                       </span>
                     </div>
                   </div>
@@ -226,19 +227,19 @@ function Cart() {
             <section className="rounded-2xl bg-card border p-4 md:sticky md:top-24">
               <h2 className="font-display text-[17px] font-bold">Bill summary</h2>
               <dl className="mt-3 space-y-2 text-sm">
-                <Row label="Item subtotal" value={`₹${subtotal}`} />
-                <Row label="Delivery fee" value={deliveryFee === 0 ? "FREE" : `₹${deliveryFee}`} />
-                <Row label="Taxes & charges" value={`₹${tax}`} />
+                <Row label="Item subtotal" value={`₹${formatAmount(subtotal)}`} />
+                <Row label="Delivery fee" value={deliveryFee === 0 ? "FREE" : `₹${formatAmount(deliveryFee)}`} />
+                <Row label="Taxes & charges" value={`₹${formatAmount(tax)}`} />
                 {discount > 0 && (
                   <div className="flex items-center justify-between text-emerald-600 font-medium">
                     <span>Discount {appliedCoupon && `(${appliedCoupon})`}</span>
-                    <span>-₹{discount}</span>
+                    <span>-₹{formatAmount(discount)}</span>
                   </div>
                 )}
               </dl>
               <div className="mt-3 pt-3 border-t flex items-center justify-between">
                 <span className="font-semibold">Total</span>
-                <span className="font-display text-xl font-bold tabular-nums">₹{total}</span>
+                <span className="font-display text-xl font-bold tabular-nums">₹{formatAmount(total)}</span>
               </div>
               {hasUndeliverableItems ? (
                 <button
@@ -272,7 +273,7 @@ function Cart() {
                 Total
               </div>
               <div className="font-display text-lg font-bold leading-none tabular-nums">
-                ₹{total}
+                ₹{formatAmount(total)}
               </div>
             </div>
             {hasUndeliverableItems ? (

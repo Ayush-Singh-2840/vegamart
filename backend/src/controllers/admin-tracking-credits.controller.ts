@@ -30,3 +30,13 @@ export const addTrackingCredits = asyncHandler(async (req: Request, res: Respons
   const result = await trackingCreditService.addCredits(amount, reason);
   return sendSuccess(res, result, { message: `Successfully added ${amount} tracking credits.` });
 });
+
+export const syncTrackingCredits = asyncHandler(async (_req: Request, res: Response) => {
+  const result = await trackingCreditService.syncMissedOrders(true);
+  return sendSuccess(res, result, {
+    message:
+      result.syncedCount > 0
+        ? `Synced ${result.syncedCount} order(s) and deducted ${result.creditsDeducted} credit(s).`
+        : "All eligible delivery orders are already synced.",
+  });
+});

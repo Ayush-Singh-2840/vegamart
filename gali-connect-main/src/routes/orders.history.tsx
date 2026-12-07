@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { useCart } from "@/context/cart-context";
 import { useAuth } from "@/context/auth-context";
 import { getDeliveryOptionInfo, getPaymentMethodInfo } from "@/lib/order-helpers";
+import { formatAmount } from "@/lib/format";
 
 export const Route = createFileRoute("/orders/history")({
   head: () => ({ meta: [{ title: "Order history — Vegamart" }] }),
@@ -172,11 +173,11 @@ function OrderHistoryPage() {
                           </span>
                           {pInfo.isPartialAdvance && (
                             <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full border bg-teal-50 text-teal-800 border-teal-200">
-                              Advance Paid: ₹{pInfo.advancePaid.toFixed(2)} · Bal: ₹{pInfo.balanceAmount.toFixed(2)}
+                              Advance Paid: ₹{formatAmount(pInfo.advancePaid, 2)} · Bal: ₹{formatAmount(pInfo.balanceAmount, 2)}
                             </span>
                           )}
                           <span className="text-xs text-muted-foreground ml-1 font-semibold">
-                            Total: <strong className="text-foreground">₹{o.total_amount || o.total}</strong>
+                            Total: <strong className="text-foreground">₹{formatAmount(o.total_amount || o.total)}</strong>
                           </span>
                         </div>
                       </div>

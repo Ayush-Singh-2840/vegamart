@@ -48,6 +48,7 @@ import { useCart } from "@/context/cart-context";
 import { useWishlist } from "@/context/wishlist-context";
 import { useLocation } from "@/hooks/use-location";
 import { checkProductDeliverability, citiesMatch } from "@/lib/deliverability";
+import { formatAmount } from "@/lib/format";
 import { CitySelectorModal } from "@/components/layout/CitySelectorModal";
 import { usePwaInstall } from "@/hooks/use-pwa-install";
 import { toast } from "sonner";
@@ -867,10 +868,10 @@ function FeaturedProducts({ defaultAddress }: { defaultAddress?: any }) {
                   </span>
                 </div>
                 <div className="mt-1 flex items-baseline gap-1">
-                  <span className="text-sm font-bold">₹{product.price}</span>
+                  <span className="text-sm font-bold">₹{formatAmount(product.price)}</span>
                   {product.mrp > product.price && (
                     <span className="text-[11px] text-muted-foreground line-through">
-                      ₹{product.mrp}
+                      ₹{formatAmount(product.mrp)}
                     </span>
                   )}
                 </div>
@@ -1919,7 +1920,7 @@ function RecentlyViewed({ defaultAddress }: { defaultAddress?: any }) {
                   <p className="text-[11.5px] text-muted-foreground">{p.unit}</p>
                   <div className="mt-2 flex items-center justify-between">
                     <div>
-                      <span className="font-bold text-[15px]">₹{p.price}</span>
+                      <span className="font-bold text-[15px]">₹{formatAmount(p.price)}</span>
                     </div>
                   </div>
                 </div>
@@ -2032,10 +2033,10 @@ function Trending({ defaultAddress }: { defaultAddress?: any }) {
                   <p className="text-[11.5px] text-muted-foreground">{p.unit}</p>
                   <div className="mt-2 flex items-center justify-between">
                     <div>
-                      <span className="font-bold text-[15px]">₹{p.price}</span>
+                      <span className="font-bold text-[15px]">₹{formatAmount(p.price)}</span>
                       {p.mrp > p.price && (
                         <span className="ml-1 text-[11px] text-muted-foreground line-through">
-                          ₹{p.mrp}
+                          ₹{formatAmount(p.mrp)}
                         </span>
                       )}
                     </div>
@@ -2342,10 +2343,10 @@ function Recommended({ defaultAddress }: { defaultAddress?: any }) {
                   <p className="text-[11.5px] text-muted-foreground">{p.unit}</p>
                   <div className="mt-2 flex items-center justify-between">
                     <div>
-                      <span className="font-bold text-[15px]">₹{p.price}</span>
+                      <span className="font-bold text-[15px]">₹{formatAmount(p.price)}</span>
                       {p.mrp > p.price && (
                         <span className="ml-1 text-[11px] text-muted-foreground line-through">
-                          ₹{p.mrp}
+                          ₹{formatAmount(p.mrp)}
                         </span>
                       )}
                     </div>

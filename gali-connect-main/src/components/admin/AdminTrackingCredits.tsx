@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { toast } from "sonner";
 import { api } from "@/lib/api";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -98,6 +99,22 @@ export function AdminTrackingCredits() {
   };
 
   const rawLogs: TrackingLog[] = resData?.logs || [];
+
+  const syncMutation = useMutation({
+    mutationFn: () => api.post<{ syncedCount: number; creditsDeducted: number }>("/admin/tracking-credits/sync"),
+    onSuccess: (res) => {
+      const data = (res.data as any)?.data || res.data;
+      if (data?.syncedCount > 0) {
+        toast.success(`Synced ${data.syncedCount} order(s) (-${data.creditsDeducted} credits).`);
+      } else {
+        toast.info("All delivered orders since credit launch are already synced.");
+      }
+      refetch();
+    },
+    onError: (err: any) => {
+      toast.error(err?.message || "Failed to sync tracking credits");
+    },
+  });
   const logs: TrackingLog[] = rawLogs.filter(
     (log) => !(log.type !== "USAGE" && log.credits < 0) && log.credits !== -1200
   );
@@ -121,16 +138,32 @@ export function AdminTrackingCredits() {
             Real-time delivery tracking consumption ledger, route snapping history, and credit balance.
           </p>
         </div>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => refetch()}
-          disabled={isFetching}
-          className="h-9 gap-1.5 self-start sm:self-auto rounded-xl text-xs font-bold"
-        >
-          <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? "animate-spin" : ""}`} />
-          <span>Refresh</span>
-        </Button>
+        <div className="flex items-center gap-2 self-start sm:self-auto">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => syncMutation.mutate()}
+            disabled={syncMutation.isPending || isFetching}
+            className="h-9 gap-1.5 rounded-xl text-xs font-bold"
+          >
+            {syncMutation.isPending ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : (
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+            )}
+            <span>Sync Orders</span>
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => refetch()}
+            disabled={isFetching}
+            className="h-9 gap-1.5 rounded-xl text-xs font-bold"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? "animate-spin" : ""}`} />
+            <span>Refresh</span>
+          </Button>
+        </div>
       </div>
 
       {/* 4 Summary Cards */}

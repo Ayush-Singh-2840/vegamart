@@ -33,6 +33,7 @@
     "credits:add": "ts-node --transpile-only scripts/add-credits.ts",
     "credits:set": "ts-node --transpile-only scripts/set-credits.ts",
     "credits:clean": "ts-node --transpile-only scripts/clean-credits.ts",
+    "credits:sync": "tsx scripts/sync-credits.ts",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage"

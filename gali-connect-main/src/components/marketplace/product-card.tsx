@@ -6,6 +6,7 @@ import { useCart } from "@/context/cart-context";
 import { useWishlist } from "@/context/wishlist-context";
 import { useLocation } from "@/hooks/use-location";
 import { checkProductDeliverability } from "@/lib/deliverability";
+import { formatAmount } from "@/lib/format";
 import { toast } from "sonner";
 
 export function ProductCard({
@@ -154,11 +155,11 @@ export function ProductCard({
         <div className="mt-2 flex items-center justify-between gap-2">
           <div className="flex flex-col justify-center">
             <span className={`text-sm font-bold leading-none ${outOfStock || isNotDeliverable ? "text-muted-foreground line-through" : "text-foreground"}`}>
-              ₹{product.price}
+              ₹{formatAmount(product.price)}
             </span>
             {product.mrp > product.price && (
               <span className="mt-1 text-[10px] text-muted-foreground line-through leading-none">
-                ₹{product.mrp}
+                ₹{formatAmount(product.mrp)}
               </span>
             )}
           </div>

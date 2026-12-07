@@ -85,6 +85,7 @@ import * as addressRepo from "../repositories/address.repository";
 import * as vendorRepo from "../repositories/vendor.repository";
 import * as orderRepo from "../repositories/order.repository";
 import { trackingService } from "../modules/tracking/tracking.service";
+import { trackingCreditService } from "./tracking-credit.service";
 import { loadEnv } from "../config/env";
 
 // States from which a delivery partner may claim an order.
@@ -462,6 +463,9 @@ export const deliveryService = {
 
     // Push real-time update to customer's tracking page
     realtime.publishOrderStatus(masterOrder.id, "PICKED_UP");
+
+    // Deduct tracking credit on pickup/dispatch (idempotent, exact-once)
+    trackingCreditService.deductCreditForOrder(masterOrder.id).catch(() => {});
 
     if (targetMasterStatus === "OUT_FOR_DELIVERY" && loadEnv().LIVE_TRACKING_ENABLED) {
       trackingService.refreshRouteOnPickupComplete(masterOrder.id).catch(() => {});
@@ -1318,6 +1322,10 @@ export const deliveryService = {
       }
     });
 
+    if (status === "PICKED_UP" || status === "OUT_FOR_DELIVERY") {
+      trackingCreditService.deductCreditForOrder(masterOrder.id).catch(() => {});
+    }
+
     if (status === "OUT_FOR_DELIVERY" && loadEnv().LIVE_TRACKING_ENABLED) {
       trackingService.refreshRouteOnPickupComplete(masterOrder.id).catch(() => {});
     }
@@ -1547,6 +1555,9 @@ export const deliveryService = {
     if (orderId !== masterOrder.id) {
       realtime.publishOrderStatus(orderId, "DELIVERED");
     }
+
+    // Ensure tracking credit was deducted for completed delivery (idempotent fallback)
+    trackingCreditService.deductCreditForOrder(masterOrder.id).catch(() => {});
 
     if (loadEnv().LIVE_TRACKING_ENABLED) {
       trackingService.onOrderDeliveredOrCancelled(masterOrder.id, "DELIVERED").catch(() => {});
@@ -2516,6 +2527,9 @@ export const deliveryService = {
       },
     });
 
+    // Deduct credit for in-house rider tracking (idempotent)
+    trackingCreditService.deductCreditForOrder(order.master_order_id || targetOrderId).catch(() => {});
+
     // Record location in tracking service & realtime
     try {
       realtime.publishOrderLocation(order.master_order_id || targetOrderId, location.latitude, location.longitude);
@@ -2573,6 +2587,8 @@ export const deliveryService = {
         data: { status: "DELIVERED" },
       })
       .catch(() => {});
+
+    trackingCreditService.deductCreditForOrder(order.master_order_id || order.id).catch(() => {});
 
     try {
       realtime.publishOrderStatus(order.master_order_id || order.id, "DELIVERED");

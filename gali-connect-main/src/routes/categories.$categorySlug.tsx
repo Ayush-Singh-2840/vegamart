@@ -8,6 +8,7 @@ import { api, getNearbyDailyLocations, type DailyLocationData } from "@/lib/api"
 import type { Vendor, Category, VendorProfile, Product } from "@/types";
 import { useLocation } from "@/hooks/use-location";
 import { useCart } from "@/context/cart-context";
+import { formatAmount } from "@/lib/format";
 
 export const Route = createFileRoute("/categories/$categorySlug")({
   head: ({ params }) => ({
@@ -355,9 +356,9 @@ function CategoryPage() {
                           <div className="mt-auto flex flex-col gap-1.5">
                             <div className="flex items-center justify-between">
                               <div className="flex flex-col">
-                                <span className={`font-bold text-sm leading-none ${outOfStock ? "line-through text-muted-foreground" : ""}`}>₹{p.price}</span>
+                                <span className={`font-bold text-sm leading-none ${outOfStock ? "line-through text-muted-foreground" : ""}`}>₹{formatAmount(p.price)}</span>
                                 {p.mrp > p.price && (
-                                  <span className="text-[10px] text-muted-foreground line-through decoration-muted-foreground/50 leading-none mt-1">₹{p.mrp}</span>
+                                  <span className="text-[10px] text-muted-foreground line-through decoration-muted-foreground/50 leading-none mt-1">₹{formatAmount(p.mrp)}</span>
                                 )}
                               </div>
                               {outOfStock ? (

@@ -119,6 +119,9 @@ export class TrackingService {
 
     if (!masterOrder) return null;
 
+    // Deduct credit when road routing is initiated for this order (idempotent, non-blocking)
+    trackingCreditService.deductCreditForOrder(masterOrder.id).catch(() => {});
+
     // Resolve delivery address coordinates
     let deliveryCoords: { lat: number; lng: number } | null = null;
     if (masterOrder.address_id) {

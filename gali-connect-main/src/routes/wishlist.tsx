@@ -3,6 +3,7 @@ import { Heart, Plus, Star, Trash2, ShoppingBag } from "lucide-react";
 import { AppHeader } from "@/components/layout/app-header";
 import { useWishlist } from "@/context/wishlist-context";
 import { useCart } from "@/context/cart-context";
+import { formatAmount } from "@/lib/format";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/wishlist")({
@@ -110,11 +111,11 @@ function WishlistPage() {
                     <div className="flex items-center justify-between pt-1">
                       <div>
                         <span className={`font-display font-bold text-base ${outOfStock ? "line-through text-muted-foreground" : "text-foreground"}`}>
-                          ₹{p.price}
+                          ₹{formatAmount(p.price)}
                         </span>
                         {p.mrp > p.price && (
                           <span className="ml-1 text-[11px] text-muted-foreground line-through">
-                            ₹{p.mrp}
+                            ₹{formatAmount(p.mrp)}
                           </span>
                         )}
                       </div>

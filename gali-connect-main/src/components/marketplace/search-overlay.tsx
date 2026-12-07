@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
+import { formatAmount } from "@/lib/format";
 import type { Product, Vendor, Category } from "@/types";
 
 const TRENDING = [
@@ -433,7 +434,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
                               <Highlight text={p.name} q={debounced} />
                             </div>
                             <div className="text-[13px] text-muted-foreground tabular-nums mt-0.5">
-                              ₹{p.price} · {p.unit}
+                              ₹{formatAmount(p.price)} · {p.unit}
                             </div>
                           </div>
                           <ArrowUpRight className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-transform group-hover:translate-x-0.5" />
@@ -527,7 +528,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
                               {p.name}
                             </div>
                             <div className="text-xs font-semibold text-emerald-600 mt-1">
-                              ₹{p.price}
+                              ₹{formatAmount(p.price)}
                             </div>
                           </div>
                         </button>

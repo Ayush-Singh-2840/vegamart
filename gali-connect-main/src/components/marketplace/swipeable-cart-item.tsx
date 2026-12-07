@@ -1,6 +1,7 @@
 import { motion, useMotionValue, useTransform, animate, type PanInfo } from "framer-motion";
 import { Trash2, Heart, Minus, Plus } from "lucide-react";
 import { useRef } from "react";
+import { formatAmount } from "@/lib/format";
 
 type Item = {
   id: string;
@@ -130,7 +131,7 @@ export function SwipeableCartItem({
                 <Plus className="h-3.5 w-3.5" />
               </button>
             </div>
-            <div className="font-bold">₹{item.price * item.qty}</div>
+            <div className="font-bold">₹{formatAmount(item.price * item.qty)}</div>
           </div>
           <div className="mt-1 text-[10px] text-muted-foreground md:hidden">
             Swipe left to remove{onSave ? " · right to save" : ""}
