@@ -641,7 +641,6 @@ export function VendorSettings({ vendorProfile }: { vendorProfile?: any }) {
                     id="deliveryRadiusKm"
                     type="number"
                     min="0.5"
-                    max="50"
                     step="0.5"
                     value={deliveryRadiusKm}
                     onChange={(e) => setDeliveryRadiusKm(e.target.value)}

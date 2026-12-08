@@ -28,7 +28,7 @@ export const createVendorSchema = z.object({
   longitude: z.coerce.number().min(-180).max(180).optional().nullable(),
   lat: z.coerce.number().min(-90).max(90).optional().nullable(),
   lng: z.coerce.number().min(-180).max(180).optional().nullable(),
-  delivery_radius_km: z.coerce.number().min(0.5).max(50).optional(),
+  delivery_radius_km: z.coerce.number().min(0.5).max(10000).optional(),
   business_hours: z.string().max(500).optional().nullable(),
   min_order: z.coerce.number().min(0).optional(),
   delivery_fee: z.coerce.number().min(0).optional(),
@@ -158,7 +158,7 @@ export const vendorLocationUpdateSchema = z.object({
   state: z.string().trim().max(100).optional(),
   country: z.string().trim().max(60).optional(),
   pincode: z.string().optional(),
-  delivery_radius_km: z.coerce.number().min(0.5).max(50).optional(),
+  delivery_radius_km: z.coerce.number().min(0.5).max(10000).optional(),
 }).passthrough();
 
 export const vendorHoursSchema = z.object({
