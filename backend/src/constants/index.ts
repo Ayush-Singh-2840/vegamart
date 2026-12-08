@@ -33,8 +33,8 @@ export const IMAGE_MIME_TYPES = [
   "image/gif",
 ] as const;
 
-export const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
-export const MAX_IMAGE_DIMENSION = 8192;
+export const MAX_IMAGE_SIZE_BYTES = 50 * 1024 * 1024; // 50 MB
+export const MAX_IMAGE_DIMENSION = 16384;
 
 export const CACHE_TTL_SECONDS = {
   PUBLIC_CATALOG: 60 * 5,

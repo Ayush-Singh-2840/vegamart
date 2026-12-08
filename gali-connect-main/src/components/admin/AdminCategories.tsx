@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
+import { prepareImageForUpload } from "@/lib/image-upload";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Loader2, Plus, Trash2, Edit2, Layers, UploadCloud } from "lucide-react";
@@ -80,8 +81,9 @@ export function AdminCategories() {
     if (!file) return;
 
     setIsUploadingImage(true);
+    const preparedFile = await prepareImageForUpload(file);
     const formData = new FormData();
-    formData.append("file", file);
+    formData.append("file", preparedFile);
     formData.append("folder", "categories");
 
     try {
@@ -259,7 +261,7 @@ export function AdminCategories() {
                   Image URL
                 </label>
                 <span className="text-[10px] text-muted-foreground font-medium">
-                  Max size: 10 MB
+                  Auto-optimized
                 </span>
               </div>
               <div className="flex gap-2">

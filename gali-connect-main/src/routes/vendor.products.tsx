@@ -3,6 +3,7 @@ import { useState, useRef, useCallback, useEffect, useMemo } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api, formatErrorMessage } from "@/lib/api";
 import { formatAmount } from "@/lib/format";
+import { prepareImageForUpload } from "@/lib/image-upload";
 import { toast } from "sonner";
 import {
   Plus,
@@ -471,9 +472,9 @@ function VendorProductsPage() {
     const uploadedUrls: string[] = [];
 
     for (let i = 0; i < files.length; i++) {
-      const file = files[i];
+      const preparedFile = await prepareImageForUpload(files[i]);
       const formData = new FormData();
-      formData.append("file", file);
+      formData.append("file", preparedFile);
       formData.append("folder", "products");
 
       try {
@@ -485,10 +486,10 @@ function VendorProductsPage() {
             uploadedUrls.push(uploadedUrl);
           }
         } else {
-          toast.error(`Failed to upload ${file.name}: ${formatErrorMessage(res.error)}`);
+          toast.error(`Failed to upload ${files[i].name}: ${formatErrorMessage(res.error)}`);
         }
       } catch (err: any) {
-        toast.error(`Error uploading ${file.name}: ${err?.message}`);
+        toast.error(`Error uploading ${files[i].name}: ${err?.message}`);
       }
     }
 
@@ -570,8 +571,9 @@ function VendorProductsPage() {
     if (!file || replacingImageIndex === null) return;
 
     setIsUploadingImage(true);
+    const preparedFile = await prepareImageForUpload(file);
     const formData = new FormData();
-    formData.append("file", file);
+    formData.append("file", preparedFile);
     formData.append("folder", "products");
 
     try {
@@ -1290,7 +1292,7 @@ function VendorProductsPage() {
                     </p>
                   </div>
                   <span className="text-[10px] font-mono text-muted-foreground">
-                    Max: 10 MB/image
+                    Auto-optimized
                   </span>
                 </div>
 

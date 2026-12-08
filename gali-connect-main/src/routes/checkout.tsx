@@ -20,6 +20,7 @@ import {
   Percent,
   AlertTriangle,
   ChevronDown,
+  Trash2,
 } from "lucide-react";
 import { AppHeader } from "@/components/layout/app-header";
 import { useCart } from "@/context/cart-context";
@@ -395,7 +396,8 @@ function Checkout() {
   };
 
   const { user, isAuthenticated, isGuest, isLoading: authLoading } = useAuth();
-  const { selectedAddressId: navSelectedAddressId, selectedCity } = useLocation();
+  const { selectedAddressId: navSelectedAddressId, selectedCity, deleteAddress } = useLocation();
+  const [deletingAddrId, setDeletingAddrId] = useState<string | null>(null);
   const { data: addrRes, isLoading: loadingAddr } = useQuery({
     queryKey: ["addresses"],
     queryFn: () => api.get<AddressData[]>("/users/me/addresses"),
@@ -1148,11 +1150,18 @@ function Checkout() {
                   addresses.map((a: any) => {
                     const active = selectedAddress?.id === a.id;
                     return (
-                      <button
+                      <div
                         key={a.id}
-                        type="button"
+                        role="button"
+                        tabIndex={0}
                         onClick={() => setSelectedAddressId(a.id)}
-                        className={`w-full flex items-start gap-3 rounded-2xl border p-3.5 text-left transition-all ${active
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            setSelectedAddressId(a.id);
+                          }
+                        }}
+                        className={`w-full flex items-start gap-3 rounded-2xl border p-3.5 text-left transition-all cursor-pointer ${active
                             ? "border-primary bg-emerald-50/50 dark:bg-emerald-950/20 shadow-xs"
                             : "border-border hover:border-primary/40 bg-card"
                           }`}
@@ -1189,13 +1198,45 @@ function Checkout() {
                             {a.line1}, {a.city}, {a.pincode}
                           </p>
                         </div>
-                        <span
-                          className={`mt-1 grid h-4 w-4 shrink-0 place-items-center rounded-full border ${active ? "border-primary bg-primary" : "border-border"
-                            }`}
-                        >
-                          {active && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
-                        </span>
-                      </button>
+                        <div className="flex items-center gap-2 shrink-0 mt-0.5">
+                          <button
+                            type="button"
+                            aria-label="Delete address"
+                            title="Delete address"
+                            disabled={deletingAddrId === a.id}
+                            onClick={async (e) => {
+                              e.stopPropagation();
+                              if (deletingAddrId) return;
+                              setDeletingAddrId(a.id);
+                              try {
+                                await deleteAddress(a.id);
+                                if (selectedAddressId === a.id) {
+                                  const remaining = addresses.find((x: any) => x.id !== a.id);
+                                  setSelectedAddressId(remaining?.id ?? "");
+                                }
+                                toast.success("Address deleted");
+                              } catch (err: any) {
+                                toast.error(err?.message || "Failed to delete address");
+                              } finally {
+                                setDeletingAddrId(null);
+                              }
+                            }}
+                            className="h-7 w-7 rounded-lg flex items-center justify-center text-muted-foreground hover:text-rose-600 hover:bg-rose-500/10 transition-colors disabled:opacity-50"
+                          >
+                            {deletingAddrId === a.id ? (
+                              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                            ) : (
+                              <Trash2 className="h-3.5 w-3.5" />
+                            )}
+                          </button>
+                          <span
+                            className={`grid h-4 w-4 shrink-0 place-items-center rounded-full border ${active ? "border-primary bg-primary" : "border-border"
+                              }`}
+                          >
+                            {active && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
+                          </span>
+                        </div>
+                      </div>
                     );
                   })
                 )}

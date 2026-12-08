@@ -255,6 +255,23 @@ export function useLocation() {
     [isAuthenticated, persistSelectedAddressId, persistGeoLoc, queryClient]
   );
 
+  const deleteAddress = useCallback(
+    async (addrId: string) => {
+      if (!addrId) return;
+      const res: any = await api.delete(`/users/me/addresses/${addrId}`);
+      if (res && res.success === false) {
+        throw new Error(res?.error?.message || "Failed to delete address");
+      }
+      if (selectedAddressId === addrId) {
+        persistSelectedAddressId("");
+      }
+      await queryClient.invalidateQueries({ queryKey: ["addresses"] });
+      queryClient.invalidateQueries({ queryKey: ["products"] });
+      queryClient.invalidateQueries({ queryKey: ["vendors"] });
+    },
+    [selectedAddressId, persistSelectedAddressId, queryClient]
+  );
+
   // 4. GPS Auto-detection with reverse-geocoding
   const detectLocation = useCallback(async (): Promise<string | null> => {
     if (!("geolocation" in navigator)) {
@@ -410,6 +427,7 @@ export function useLocation() {
     addresses,
     selectedAddressId,
     setSelectedAddress,
+    deleteAddress,
     activeAddress,
     displayLocation,
     isLocating,

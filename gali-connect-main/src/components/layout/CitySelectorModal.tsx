@@ -20,6 +20,7 @@ import {
   Briefcase,
   Plus,
   LogIn,
+  Trash2,
 } from "lucide-react";
 import { useLocation, ServiceableCity } from "@/hooks/use-location";
 import { useAuth } from "@/context/auth-context";
@@ -43,6 +44,7 @@ export function CitySelectorModal({ open, onOpenChange }: CitySelectorModalProps
     cities,
     addresses,
     setSelectedAddress,
+    deleteAddress,
     activeAddress,
     detectLocation,
     isLocating,
@@ -50,6 +52,21 @@ export function CitySelectorModal({ open, onOpenChange }: CitySelectorModalProps
 
   const [searchTerm, setSearchTerm] = useState("");
   const [isAddAddressOpen, setIsAddAddressOpen] = useState(false);
+  const [deletingAddrId, setDeletingAddrId] = useState<string | null>(null);
+
+  const handleDeleteAddress = async (e: React.MouseEvent, addr: any) => {
+    e.stopPropagation();
+    if (!addr?.id || deletingAddrId) return;
+    setDeletingAddrId(addr.id);
+    try {
+      await deleteAddress(addr.id);
+      toast.success("Address deleted");
+    } catch (err: any) {
+      toast.error(err?.message || "Failed to delete address");
+    } finally {
+      setDeletingAddrId(null);
+    }
+  };
 
   // Filter cities: only show cities with actual stores (or matching active search)
   const filteredCities = useMemo(() => {
@@ -232,11 +249,27 @@ export function CitySelectorModal({ open, onOpenChange }: CitySelectorModalProps
                             </div>
                           </div>
 
-                          {isSelected && (
-                            <div className="h-6 w-6 rounded-full bg-primary flex items-center justify-center shrink-0 text-primary-foreground ml-2">
-                              <Check className="h-3.5 w-3.5 stroke-[3]" />
-                            </div>
-                          )}
+                          <div className="flex items-center gap-1.5 shrink-0 ml-2">
+                            {isSelected && (
+                              <div className="h-6 w-6 rounded-full bg-primary flex items-center justify-center text-primary-foreground">
+                                <Check className="h-3.5 w-3.5 stroke-[3]" />
+                              </div>
+                            )}
+                            <button
+                              type="button"
+                              aria-label={`Delete ${addr.label || "address"}`}
+                              title="Delete address"
+                              disabled={deletingAddrId === addr.id}
+                              onClick={(e) => handleDeleteAddress(e, addr)}
+                              className="h-7 w-7 rounded-lg flex items-center justify-center text-muted-foreground hover:text-rose-600 hover:bg-rose-500/10 transition-colors disabled:opacity-50"
+                            >
+                              {deletingAddrId === addr.id ? (
+                                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                              ) : (
+                                <Trash2 className="h-3.5 w-3.5" />
+                              )}
+                            </button>
+                          </div>
                         </div>
                       );
                     })}

@@ -36,6 +36,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { api } from "@/lib/api";
+import { prepareImageForUpload } from "@/lib/image-upload";
 import { toast } from "sonner";
 
 interface VendorBannerCarouselManagerProps {
@@ -98,14 +99,6 @@ export function VendorBannerCarouselManager({
     const fileArray = Array.from(files);
     if (fileArray.length === 0) return;
 
-    // Validate size (10MB limit each)
-    for (const file of fileArray) {
-      if (file.size > 10 * 1024 * 1024) {
-        toast.error(`"${file.name}" exceeds the 10MB limit.`);
-        return;
-      }
-    }
-
     setIsUploading(true);
     const uploadedUrls: string[] = [];
 
@@ -113,8 +106,9 @@ export function VendorBannerCarouselManager({
       const file = fileArray[i];
       setUploadProgress(`Uploading image ${i + 1} of ${fileArray.length}...`);
 
+      const preparedFile = await prepareImageForUpload(file);
       const formData = new FormData();
-      formData.append("file", file);
+      formData.append("file", preparedFile);
       formData.append("folder", "vendors");
 
       try {
@@ -342,7 +336,7 @@ export function VendorBannerCarouselManager({
               <div className="text-muted-foreground leading-relaxed">
                 <span className="font-bold text-foreground">Recommended Banner Specs:</span> Widescreen aspect ratio (
                 <strong className="text-violet-700 dark:text-violet-300">16:9 or 21:9</strong>, minimum 1200×500px).
-                Formats: JPG, PNG, WebP up to 10MB. Customers see these in an automatic sliding banner at the top of your store.
+                Formats: JPG, PNG, WebP (auto-optimized). Customers see these in an automatic sliding banner at the top of your store.
               </div>
             </div>
 

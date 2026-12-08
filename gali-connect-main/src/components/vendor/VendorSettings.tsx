@@ -38,6 +38,7 @@ import { useVendorOrderNotifications } from "./VendorOrderNotificationProvider";
 import { Logo } from "@/components/system/logo";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
+import { prepareImageForUpload } from "@/lib/image-upload";
 import { VendorBannerCarouselManager } from "./VendorBannerCarouselManager";
 import { StoreTimingSettings } from "./StoreTimingSettings";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -175,14 +176,10 @@ export function VendorSettings({ vendorProfile }: { vendorProfile?: any }) {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (file.size > 10 * 1024 * 1024) {
-      toast.error("File size exceeds 10MB limit.");
-      return;
-    }
-
     setIsUploadingLogo(true);
+    const preparedFile = await prepareImageForUpload(file);
     const formData = new FormData();
-    formData.append("file", file);
+    formData.append("file", preparedFile);
     formData.append("folder", "vendors");
 
     try {
@@ -488,7 +485,7 @@ export function VendorSettings({ vendorProfile }: { vendorProfile?: any }) {
                   </Button>
                 </div>
                 <p className="text-[11px] text-muted-foreground">
-                  Upload an image file (PNG, JPG, WebP) up to 10MB or paste an image URL directly.
+                  Upload an image file (PNG, JPG, WebP — auto-optimized) or paste an image URL directly.
                 </p>
               </div>
             </div>
