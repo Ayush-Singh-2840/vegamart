@@ -651,7 +651,7 @@ export function VendorSettings({ vendorProfile }: { vendorProfile?: any }) {
               <input
                 type="range"
                 min="1"
-                max="50"
+                max={Math.max(100, Number(deliveryRadiusKm) || 100)}
                 step="0.5"
                 value={deliveryRadiusKm || 5}
                 onChange={(e) => setDeliveryRadiusKm(e.target.value)}

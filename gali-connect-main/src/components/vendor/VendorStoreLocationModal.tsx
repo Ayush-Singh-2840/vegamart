@@ -446,15 +446,28 @@ export function VendorStoreLocationModal({
               </span>
             </div>
 
-            <div className="space-y-1">
-              <div className="flex items-center justify-between text-xs font-semibold">
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between gap-2 text-xs font-semibold">
                 <span className="text-muted-foreground">Delivery Radius:</span>
-                <span className="font-bold text-primary">{radiusKm} km</span>
+                <div className="flex items-center gap-1">
+                  <input
+                    type="number"
+                    min="0.5"
+                    step="0.5"
+                    value={radiusKm}
+                    onChange={(e) => {
+                      const val = parseFloat(e.target.value);
+                      setRadiusKm(Number.isFinite(val) && val > 0 ? val : 1);
+                    }}
+                    className="h-7 w-16 rounded-lg border border-border bg-background px-1.5 text-center text-xs font-bold text-primary font-mono focus:outline-hidden focus:ring-2 focus:ring-primary/30"
+                  />
+                  <span className="text-xs font-bold text-muted-foreground">km</span>
+                </div>
               </div>
               <input
                 type="range"
                 min="1"
-                max="30"
+                max={Math.max(50, radiusKm || 50)}
                 step="0.5"
                 value={radiusKm}
                 onChange={(e) => setRadiusKm(parseFloat(e.target.value))}

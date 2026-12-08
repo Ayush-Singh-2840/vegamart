@@ -366,21 +366,36 @@ export function ShopLocationForm({ vendorProfile }: ShopLocationFormProps) {
         </div>
 
         <div className="space-y-1.5">
-          <Label htmlFor="radius" className="text-xs font-medium">
-            Delivery Radius (km)
-          </Label>
+          <div className="flex items-center justify-between gap-2">
+            <Label htmlFor="radius" className="text-xs font-medium">
+              Delivery Radius (km)
+            </Label>
+            <div className="flex items-center gap-1">
+              <Input
+                type="number"
+                min="0.5"
+                step="0.5"
+                value={radiusKm}
+                onChange={(e) => {
+                  const val = parseFloat(e.target.value);
+                  setRadiusKm(Number.isFinite(val) && val > 0 ? val : 1);
+                }}
+                className="h-8 w-20 rounded-lg text-xs font-bold text-center font-mono"
+              />
+              <span className="text-xs font-bold text-muted-foreground">km</span>
+            </div>
+          </div>
           <div className="flex items-center gap-4">
             <Input
               id="radius"
               type="range"
               min="1"
-              max="30"
+              max={Math.max(50, radiusKm || 50)}
               step="0.5"
               value={radiusKm}
               onChange={(e) => setRadiusKm(parseFloat(e.target.value))}
               className="flex-1"
             />
-            <span className="text-sm font-bold w-14 text-right">{radiusKm} km</span>
           </div>
         </div>
 
