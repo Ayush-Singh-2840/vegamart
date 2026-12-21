@@ -93,9 +93,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
       { name: "mobile-web-app-capable", content: "yes" },
-      { name: "apple-mobile-web-app-title", content: "Vegamart" },
+      { name: "apple-mobile-web-app-title", content: "ShoppingDestination" },
       { name: "theme-color", content: "#16a34a" },
-      { title: "Vegamart — Discover Everything Around You" },
+      { title: "ShoppingDestination — Discover Everything Around You" },
       {
         name: "description",
         content:
@@ -106,7 +106,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "publisher", content: "Pushpa.builds" },
       { name: "developer", content: "Pushp Raj Sharma (https://pushp-portfolio.vercel.app/)" },
       { name: "theme-color", content: "#ffffff" },
-      { property: "og:title", content: "Vegamart — Discover Everything Around You" },
+      { property: "og:title", content: "ShoppingDestination — Discover Everything Around You" },
       {
         property: "og:description",
         content: "Order from your favourite local vendors. Delivered in minutes.",
@@ -115,12 +115,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:image", content: "https://vegamart.in/favicon.ico" },
       { property: "og:image:width", content: "512" },
       { property: "og:image:height", content: "512" },
-      { property: "og:image:alt", content: "Vegamart logo" },
+      { property: "og:image:alt", content: "ShoppingDestination logo" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: "https://vegamart.in/favicon.ico" },
-      { name: "twitter:title", content: "Vegamart" },
+      { name: "twitter:title", content: "ShoppingDestination" },
       { name: "twitter:description", content: "Your neighbourhood, delivered." },
-      { property: "og:site_name", content: "Vegamart" },
+      { property: "og:site_name", content: "ShoppingDestination" },
       { property: "og:url", content: "https://vegamart.in" },
       { name: "thumbnail", content: "https://vegamart.in/favicon.ico" },
     ],
@@ -153,7 +153,7 @@ function RootShell({ children }: { children: ReactNode }) {
     {
       "@context": "https://schema.org",
       "@type": "Organization",
-      "name": "Vegamart",
+      "name": "ShoppingDestination",
       "url": "https://vegamart.in",
       "logo": {
         "@type": "ImageObject",
@@ -166,7 +166,7 @@ function RootShell({ children }: { children: ReactNode }) {
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "name": "Vegamart",
+      "name": "ShoppingDestination",
       "url": "https://vegamart.in",
       "image": "https://vegamart.in/icons/icon-512.png"
     }
