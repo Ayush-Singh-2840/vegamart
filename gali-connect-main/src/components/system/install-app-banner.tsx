@@ -69,7 +69,7 @@ export function InstallAppBanner() {
               </div>
 
               <div>
-                <h3 className="text-xl font-bold font-display">Install Vegamart</h3>
+                <h3 className="text-xl font-bold font-display">Install ShoppingDestination</h3>
                 <p className="mt-2 text-sm italic text-muted-foreground px-4">
                   Your neighbourhood, delivered.
                 </p>
@@ -100,7 +100,7 @@ export function InstallAppBanner() {
                     <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-primary/15 text-[10px] font-black text-primary">
                       3
                     </span>
-                    Open Vegamart from your Home screen.
+                    Open ShoppingDestination from your Home screen.
                   </li>
                 </ol>
               )}
