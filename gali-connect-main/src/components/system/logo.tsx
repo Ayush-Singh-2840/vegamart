@@ -13,6 +13,6 @@ export function Logo({ className }: { className?: string }) {
   const src = logoUrl || "/favicon.ico";
 
   return (
-    <img src={src} alt="Vegamart" className={cn("object-contain", className)} />
+    <img src={src} alt="ShoppingDestination" className={cn("object-contain", className)} />
   );
 }
