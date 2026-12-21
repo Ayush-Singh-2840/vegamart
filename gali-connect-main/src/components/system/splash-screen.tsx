@@ -49,7 +49,7 @@ export function SplashScreen() {
               transition={{ delay: 0.15 }}
               className="text-center"
             >
-              <div className="text-2xl font-extrabold tracking-tight">Vegamart</div>
+              <div className="text-2xl font-extrabold tracking-tight">ShoppingDestination</div>
               <div className="mt-1 text-sm text-primary-foreground/85">
                 Your neighbourhood, delivered.
               </div>
