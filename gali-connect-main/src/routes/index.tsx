@@ -63,13 +63,13 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Vegamart — India's First Live Vendor Network" },
+      { title: "ShoppingDestination — India's First Live Vendor Network" },
       {
         name: "description",
         content:
           "Har Gali Banegi Live Market. See moving vendors on the map and order from the nearest one — fresh vegetables, fruits, dairy, bakery and more.",
       },
-      { property: "og:title", content: "Vegamart — Har Gali Banegi Live Market" },
+      { property: "og:title", content: "ShoppingDestination — Har Gali Banegi Live Market" },
       {
         property: "og:description",
         content:
@@ -194,7 +194,7 @@ const DEFAULT_HOMEPAGE_SECTIONS = [
   { id: "featured_products", label: "Featured Deals & Essentials", enabled: true },
   { id: "recommended", label: "Recommended For You", enabled: true },
   { id: "recently_viewed", label: "Recently Viewed Items", enabled: true },
-  { id: "brand_footer", label: "Why VegaMart & Trust Badges", enabled: true },
+  { id: "brand_footer", label: "Why ShoppingDestination & Trust Badges", enabled: true },
 ];
 
 function getDistanceKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
@@ -320,7 +320,7 @@ function Header({
 
   return (
     <div className="pt-4 pb-3 flex items-center gap-3">
-      <Link to="/" aria-label="Vegamart home" className="shrink-0">
+      <Link to="/" aria-label="ShoppingDestination home" className="shrink-0">
         <Logo className="h-11 w-11" />
       </Link>
       <button
@@ -648,7 +648,7 @@ function Hero() {
                           <>
                             <img
                               src={slide.image_url}
-                              alt={slide.title || "Vegamart banner"}
+                              alt={slide.title || "ShoppingDestination banner"}
                               className="absolute inset-0 w-full h-full object-cover z-0 opacity-70"
                             />
                             <div className="absolute inset-0 bg-gradient-to-r from-emerald-950/90 via-black/50 to-transparent z-0 pointer-events-none" />
@@ -728,14 +728,14 @@ function Hero() {
                         {/* The Main Banner: 100% full image visible, centered in middle, fitting the box */}
                         <img
                           src={slide.image_url}
-                          alt={slide.title || "Vegamart promotional banner"}
+                          alt={slide.title || "ShoppingDestination promotional banner"}
                           className="relative w-full h-auto max-h-[190px] sm:max-h-[250px] md:max-h-[320px] object-contain object-center z-0 block mx-auto transition-transform duration-300"
                           loading="eager"
                         />
                       </div>
                     ) : (
                       <div className="h-36 sm:h-44 w-full bg-emerald-950 flex items-center justify-center text-white/60 text-sm font-semibold">
-                        Vegamart
+                        ShoppingDestination
                       </div>
                     )}
 
@@ -2201,9 +2201,9 @@ function BrandFooter() {
             </svg>
           </div>
 
-          {/* VegaMart Wordmark */}
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#166534] dark:text-emerald-400 leading-none">
-            VegaMart
+          {/* ShoppingDestination Wordmark */}
+          <h2 className="font-display text-xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#166534] dark:text-emerald-400 leading-none break-words">
+            ShoppingDestination
           </h2>
         </div>
 
@@ -2266,7 +2266,7 @@ function BrandFooter() {
 
         {/* Copyright & Sakti, Chhattisgarh */}
         <p className="text-[11.5px] sm:text-xs md:text-sm text-muted-foreground font-medium leading-relaxed">
-          © 2026 VegaMart • Made with 💚 in Sakti, Chhattisgarh.
+          © 2026 ShoppingDestination • Made with 💚 in Sakti, Chhattisgarh.
         </p>
       </div>
     </section>
