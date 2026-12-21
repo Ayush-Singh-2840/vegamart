@@ -57,7 +57,7 @@ export function Navbar() {
         <Link to="/" className="flex items-center gap-2 shrink-0">
           <Logo className="h-9 w-9" />
           <div className="min-w-0">
-            <div className="text-sm font-bold leading-none font-display">Vegamart</div>
+            <div className="text-sm font-bold leading-none font-display">ShoppingDestination</div>
             <div className="text-[10px] text-muted-foreground leading-none mt-0.5">
               Live vendor network
             </div>
